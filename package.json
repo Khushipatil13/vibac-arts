@@ -1,0 +1,42 @@
+{
+  "name": "vibac-arts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "tailwind:emit": "tailwindcss -i ./app/globals.css -o ./public/tailwind.app.css --minify",
+    "dev": "npm run tailwind:emit && next dev",
+    "dev:clean": "npx --yes rimraf@5 .next && npm run tailwind:emit && next dev",
+    "prebuild": "npm run tailwind:emit",
+    "build": "next build",
+    "build:clean": "npx --yes rimraf@5 .next && npm run tailwind:emit && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "db:seed": "prisma db seed"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.0",
+    "framer-motion": "^11.11.17",
+    "next": "^14.2.24",
+    "next-auth": "^4.24.13",
+    "prisma": "^6.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "stripe": "^22.0.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "@types/node": "^22.13.11",
+    "@types/react": "^18.3.21",
+    "@types/react-dom": "^18.3.7",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2"
+  }
+}
